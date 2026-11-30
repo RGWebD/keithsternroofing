@@ -163,7 +163,7 @@ def builder(photos=True,bid='rb'):
                 off=26-row*9
                 y-=off
                 d=(i*2+row)*45
-                tabs+=f'<rect class="tab" x="{x-14:.1f}" y="{y-6:.1f}" width="28" height="12" rx="1.5" transform="rotate({a if side==0 else 180+a:.1f} {x:.1f} {y:.1f})" style="--d:{d}ms"/>'
+                tabs+=f'<g transform="rotate({a if side==0 else 180+a:.1f} {x:.1f} {y:.1f})"><rect class="tab" x="{x-15:.1f}" y="{y-6:.1f}" width="30" height="12" rx="1.5" style="--d:{d}ms"/></g>'
     nails=''.join(f'<path class="nl" d="M{x} 404 l7 -2" style="--d:{i*60}ms"/>' for i,x in enumerate([130,175,240,520,600,655,700]))
     svg=f'''<svg class="rb-svg" viewBox="0 0 800 430" role="img" aria-labelledby="{bid}-t"><title id="{bid}-t">Illustrated roof cross-section that builds layer by layer for each step</title>
 <defs><pattern id="{bid}-sh" width="18" height="10" patternUnits="userSpaceOnUse"><rect width="18" height="10" fill="#2a2e35"/><path d="M0 0v10M9 0v10" stroke="#16181c" stroke-width="1.4"/></pattern></defs>
