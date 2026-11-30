@@ -1,0 +1,40 @@
+# Keith Stern Roofing
+
+> Keith Stern Roofing is a licensed Florida roofing contractor (CCC1325623) at 656 Blanding Blvd in Orange Park, FL, doing re-roofs, roof repairs, storm calls, chimneys, gutters, flashing, ventilation, skylights and flat roofs across Clay County.
+
+This is a design preview by RGWebD. Their current website is https://www.keithsternroofing.com/.
+
+## Business facts
+- Name: Keith Stern Roofing (corporation: Stern Contracting Inc., Florida document P92000014537, status Active per Sunbiz)
+- Category: Roofing contractor (residential)
+- Address: 656 Blanding Blvd, Orange Park, FL 32073
+- Phone: (904) 272-0244 · Fax: (904) 272-4093 · Email: keithsternroofing@yahoo.com
+- Office hours: Monday–Friday 8:00 AM–5:00 PM; Saturday and Sunday closed
+- Google rating: 4.7 from 44 reviews (checked November 30, 2026)
+- Florida license: Certified Roofing Contractor CCC1325623 (Keith Kirk Stern), Current, Active, expires 08/31/2028, original license 10/23/2002 (Florida DBPR)
+- Founded: 1984 according to their website; Florida corporation filed 1992 (Sunbiz)
+- Owner: Keith Stern
+- Areas listed on their website: Orange Park, Fleming Island, Green Cove Springs, Middleburg, Lake Asbury, Argyle (Jacksonville)
+- Shingle brands named on their website: Owens Corning, Atlas, CertainTeed, GAF, IKO
+
+## Services
+- Re-roofs & full replacements: Tear-off to final inspection, usually wrapped up in a day or two.
+- Repairs & leak hunting: Missing shingles, rotten wood, and the leak nobody else could find.
+- Storm & emergency calls: Tree limb through the roof and rain on the way? Call the office.
+- Chimneys & crickets: Chimney rebuilds, caps and the cricket behind them.
+- Gutters, downspouts & fascia: Channel the water away and stop wood rot before it starts.
+- Flashing & waterproofing: Metal where roof areas meet, diverters over doors and A/C units.
+- Attic ventilation: Off-ridge vents, shingle-over ridge vents, power fans (electric and solar).
+- Skylights: Polycarbonate domes, metal-curb units with Low-E glass, or tubular models.
+- Flat & low-slope roofs: Modified bitumen: heat-welded, glue-down or self-adhered.
+- Roofs with solar panels: Working alongside your solar installer.
+
+## Pages
+- [Home](https://rgwebd.github.io/keithsternroofing/)
+- [Roofing](https://rgwebd.github.io/keithsternroofing/services.html)
+- [Process](https://rgwebd.github.io/keithsternroofing/process.html)
+- [About](https://rgwebd.github.io/keithsternroofing/about.html)
+- [Reviews](https://rgwebd.github.io/keithsternroofing/reviews.html)
+- [Gallery](https://rgwebd.github.io/keithsternroofing/gallery.html)
+- [FAQ](https://rgwebd.github.io/keithsternroofing/faq.html)
+- [Contact](https://rgwebd.github.io/keithsternroofing/contact.html)
