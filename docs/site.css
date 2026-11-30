@@ -340,3 +340,4 @@ kbd{background:#16306a;border-radius:3px;padding:1px 6px;font-family:var(--fc);c
 .cta-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(180deg,#5e9a4a,#3f7535);z-index:0}
 .cta-band::before{content:"";position:absolute;left:0;right:0;bottom:38px;height:12px;background:radial-gradient(circle at 6px 12px,#5e9a4a 6px,transparent 7px) 0 0/12px 12px repeat-x;z-index:0}
 .cta-in{position:relative;z-index:1}
+@media(max-width:640px){.cta-band .ysign{width:min(300px,86%)}}
