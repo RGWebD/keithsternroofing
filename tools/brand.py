@@ -53,7 +53,8 @@ def mk(fill,bg=None,full=True):
 open(f'{B}/dims.txt','w').write(f'{W} {H}\n')
 for name,fill,full in [('white','#ffffff',True),('navy','#0c2147',True),('blue','#1b4fb0',True),('white-nolic','#ffffff',False),('navy-nolic','#0c2147',False)]:
   s=mk(fill,full=full)
-  if not full: s=s.replace(f'viewBox="0 0 {W} {H}"',f'viewBox="0 0 {W} {ry+4}"'); open(f'{B}/logo-{name}.svg','w').write(s)
+  if not full: s=s.replace(f'viewBox="0 0 {W} {H}"',f'viewBox="0 0 {W} {ry+4}"')
+  open(f'{B}/logo-{name}.svg','w').write(s)
   cairosvg.svg2png(bytestring=s.encode(),write_to=f'{B}/logo-{name}.png',output_width=1200)
   Image.open(f'{B}/logo-{name}.png').save(f'{B}/logo-{name}.webp',quality=90,method=6)
 print(W,H,len(paths),os.path.getsize(f'{B}/logo-white.svg'))
