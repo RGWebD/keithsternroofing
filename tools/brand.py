@@ -46,10 +46,10 @@ def textpath(txt,font,x0,x1,ybase,capH):
   return out
 LIC=textpath('LIC. # CCC1325623','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',LX0,LX1,LY1,LY1-LY0)
 def mk(fill,bg=None,full=True):
-  body=''.join(f'<path d="{d}" transform="translate({tx},{ty})"/>' for d,tx,ty in paths)+(LIC if full else '')
+  body=''.join(f'<path d="{d}" transform="translate({tx},{ty})"/>' for d,tx,ty in paths)
   h=H if full else H
   rect=f'<rect width="{W}" height="{H}" fill="{bg}"/>' if bg else ''
-  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Keith Stern Roofing logo">{rect}<g fill="{fill}" fill-rule="evenodd">{body}</g></svg>'
+  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Keith Stern Roofing logo">{rect}<g fill="{fill}" fill-rule="evenodd">{body}</g>{('<g fill="'+fill+'" fill-rule="nonzero">'+LIC+'</g>') if full else ''}</svg>'
 open(f'{B}/dims.txt','w').write(f'{W} {H}\n')
 for name,fill,full in [('white','#ffffff',True),('navy','#0c2147',True),('blue','#1b4fb0',True),('white-nolic','#ffffff',False),('navy-nolic','#0c2147',False)]:
   s=mk(fill,full=full)
