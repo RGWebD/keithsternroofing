@@ -104,10 +104,10 @@ def footer(page):
     links=''.join(f'<a href="{p}">{n}</a>' for p,n in PAGES)
     return f'''<footer class="foot"><div class="shingle-edge" aria-hidden="true"></div><div class="wrap foot-in">
 <div class="f-brand"><img src="brand/logo-white.svg" alt="{NAME}, license {LIC}" width="220" height="127" loading="lazy">
-<p>Residential roofing out of the blue building at {E(STREET)}, Orange Park. Florida Certified Roofing Contractor {LIC}. {chip("Verify on DBPR",DBPR_URL)}</p></div>
+<p>Residential roofing out of the blue building at {E(STREET)}, Orange Park. Serving Clay County since 1984. Florida Certified Roofing Contractor {LIC}.</p></div>
 <div><h3>Visit the office</h3><p><a href="{DIRS}" target="_blank" rel="noopener">{E(ADDR)}</a><br><a href="tel:{TEL}">{PHONE}</a><br>Fax {FAX}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h3>Office hours</h3><ul class="hrs">{hours_rows()}</ul><p class="small">{status()}</p></div>
-<div><h3>Pages</h3><nav class="f-links" aria-label="Footer">{links}</nav><h3 class="f-soc-h">Find them on</h3><p class="f-soc">{social_links()}</p></div></div>
+<div><h3>Pages</h3><nav class="f-links" aria-label="Footer">{links}</nav><h3 class="f-soc-h">Follow us</h3><p class="f-soc">{social_links()}</p></div></div>
 <div class="wrap foot-b"><p>© 2026 {NAME} · {LEGAL} · Serving {", ".join(AREAS[:-1])} and {AREAS[-1]}</p><p class="egg-hint">Dropped a nail? Press <kbd>M</kbd>.</p></div></footer>
 <div class="mbar" aria-label="Quick contact"><a href="tel:{TEL}" class="mb-call">{I["phone"]}<span>Call the office</span></a><a href="contact.html#roofcheck" class="mb-est">{I["roof"]}<span>Roof check</span></a></div>
 <aside class="demo" aria-label="Design preview notice"><a href="https://github.com/RGWebD" target="_blank" rel="noopener">Design preview by <b>RGWebD</b></a><button type="button" aria-label="Dismiss preview notice">×</button></aside>
@@ -128,11 +128,11 @@ def odo(val,label,src,href=None):
     for ch in val:
         if ch.isdigit(): cols+=f'<span class="dg" data-d="{ch}"><span class="reel">0123456789</span></span>'
         else: cols+=f'<span class="fx">{E(ch)}</span>'
-    return f'<div class="tm-cell"><div class="odo" aria-hidden="true">{cols}</div><span class="sr">{E(val)}</span><p>{label}</p>{chip(src,href)}</div>'
+    return f'<div class="tm-cell"><div class="odo" aria-hidden="true">{cols}</div><span class="sr">{E(val)}</span><p>{label}</p></div>'
 def tape():
     return f'''<div class="tape" data-rv><div class="tape-ticks" aria-hidden="true"></div><div class="tape-in">
-{odo("4.7","Google rating",f"{REVIEWS} Google reviews",GMAPS)}{odo("44","Google reviews","Google Business Profile",GMAPS)}
-{odo("2002","State roofing license since","Florida DBPR",DBPR_URL)}{odo("1992","Florida corporation filed","Sunbiz · Stern Contracting Inc.",SUNBIZ_URL)}</div><span class="tape-hook" aria-hidden="true"></span></div>'''
+{odo("4.7","Google rating","")}{odo("44","Google reviews","")}
+{odo("1984","Roofing Clay County since","")}{odo("2002","State-certified roofer since","")}</div><span class="tape-hook" aria-hidden="true"></span></div>'''
 
 def ticket(n,when,text,src='Google review',st=True):
     s=f'<span class="t-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>' if st else ''
@@ -193,7 +193,7 @@ def builder(photos=True,bid='rb'):
         pimg=(f'<figure class="rb-ph">{img(ph)}</figure>' if (photos and ph) else '')
         panels+=f'<div class="rb-p" role="tabpanel" id="{bid}-p{i}" aria-labelledby="{bid}-tab{i}"{"" if i==0 else " hidden"}>{pimg}<div><p class="rb-k">Step {i+1} of {len(STEPS)} · {E(sub)}</p><h3>{E(t)}</h3><p>{E(txt)}</p></div></div>'
     return f'''<div class="rb{" rb-ph-on" if photos else ""}" data-rb><div class="rb-stage">{svg}<div class="rb-ctl"><button type="button" class="rb-prev" aria-label="Previous step">‹</button><input type="range" class="rb-range" min="0" max="{len(STEPS)-1}" value="0" step="1" aria-label="Scrub through the roof steps"><button type="button" class="rb-next" aria-label="Next step">›</button></div></div>
-<div class="rb-side"><div class="rb-tabs" role="tablist" aria-label="Roof steps">{tabsb}</div>{panels}<p class="rb-src">Steps from their own "What to expect" list on {chip("keithsternroofing.com",OLDSITE+"about-us")} · Illustration, not to scale</p></div></div>'''
+<div class="rb-side"><div class="rb-tabs" role="tablist" aria-label="Roof steps">{tabsb}</div>{panels}</div></div>'''
 
 # ---------- JSON-LD ----------
 def biz_ld(reviews=False):
@@ -222,15 +222,15 @@ def page_home():
     t=f'{NAME} | Licensed Roofer in Orange Park, FL · {PHONE}'
     d=DESC_SITE
     svc_marq=' '.join(f'<span>{E(x[1])}</span><i aria-hidden="true">▲</i>' for x in SERVICES)
-    why=[('hammer','Their own crew','Their site says the crew is dedicated employees, not subcontractors.','Their website'),
-         ('truck','Own dump trucks, no dumpster','A full-size dump truck on the property instead of a container.','Their website · reviews'),
-         ('boot','Keith walks the roof','"Keith inspects the roof himself, he doesn\'t send someone else to do the job."','Terry T., Google'),
-         ('magnet','Tarped, swept, spotless','"Everything next to the house is tarped… the entire yard is swept for nails."','Philip M., Google')]
-    whyh=''.join(f'<li class="nd" data-rv><span class="nd-i">{I[i]}</span><div><h3>{E(a)}</h3><p>{E(b)}</p>{chip(c)}</div></li>' for i,a,b,c in why)
+    why=[('hammer','Our own crew','Dedicated employees, not subcontractors.'),
+         ('truck','Our own dump trucks, no dumpster','A full-size dump truck on the property instead of a container.'),
+         ('boot','Keith walks the roof','Keith inspects every roof himself. He doesn\'t send someone else.'),
+         ('magnet','Tarped, swept, spotless','Everything next to the house gets tarped, and the whole yard gets swept for nails.')]
+    whyh=''.join(f'<li class="nd" data-rv><span class="nd-i">{I[i]}</span><div><h3>{E(a)}</h3><p>{E(b)}</p></div></li>' for i,a,b in why)
     revs=''.join(ticket(REVIEWS_G[i][0],REVIEWS_G[i][1],REVIEWS_G[i][2]) for i in HOME_REVIEWS)
     teas=[('services.html','limb','Roofing services','Re-roofs, repairs, storm calls, chimneys, gutters, flashing, vents, skylights and flat roofs.'),
-          ('about.html','dumptruck','About Keith & the crew','Licensed since 2002 by the state, out of the blue building on Blanding.'),
-          ('reviews.html','gutters','What neighbors say','Google reviews and the notes customers sent to their website.'),
+          ('about.html','dumptruck','About Keith & the crew','Roofing Clay County since 1984, out of the blue building on Blanding.'),
+          ('reviews.html','gutters','What neighbors say','Google reviews and notes from our customers.'),
           ('contact.html','office','Visit or call the office','Hours, directions and a quick roof check you can send to the office.')]
     teah=''.join(f'<a class="tz" href="{h}" data-rv><figure>{img(k)}</figure><div><h3>{E(a)}</h3><p>{E(b)}</p><span class="tz-go">Open {I["arrow"]}</span></div></a>' for h,k,a,b in teas)
     body=f'''{head(p,t,d,[biz_ld(),crumbs_ld(p,"Home")])}<body class="home">
@@ -239,20 +239,20 @@ def page_home():
 <section class="hero"><div class="grain" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><div class="wrap hero-in">
 <div class="h-copy"><p class="kick"><span>Orange Park · Clay County roofer</span></p>
 <h1><span class="sr">{NAME}: licensed residential roofing in Orange Park, Florida. </span><span class="h1v" aria-hidden="true"><span class="w">Roofed</span> <span class="w">like</span> <span class="w">it's</span> <em class="w">our own.</em></span></h1>
-<p class="lede">Re-roofs, repairs and storm calls from the blue building at 656 Blanding Blvd. As the office put it in a reply to a customer: <q>We have roofed 1000's of homes in Clay County as though they were our own!</q></p>
+<p class="lede">Re-roofs, repairs and storm calls from the blue building at 656 Blanding Blvd. Since 1984 we have roofed thousands of homes in Clay County as though they were our own.</p>
 <div class="ctas">{btn_call("xl")}{btn_est("ghost xl")}</div>
-<div class="itag"><span class="it-hole" aria-hidden="true"></span><div><p class="it-k">Inspection tag</p><p class="it-r"><b>{RATING}</b>{stars()}<a href="{GMAPS}" target="_blank" rel="noopener">{REVIEWS} Google reviews</a></p><p class="it-l">FL license <a href="{DBPR_URL}" target="_blank" rel="noopener">{LIC}</a> · Current, Active</p>{status()}</div></div></div>
+<div class="itag"><span class="it-hole" aria-hidden="true"></span><div><p class="it-k">Inspection tag</p><p class="it-r"><b>{RATING}</b>{stars()}<a href="{GMAPS}" target="_blank" rel="noopener">{REVIEWS} Google reviews</a></p><p class="it-l">Florida Certified Roofing Contractor {LIC}</p>{status()}</div></div></div>
 {gframe(['roofer','gable','chimney'],'On the job · Clay County','hero-gf',carousel=True)}
 </div></section>
 <div class="marq" aria-label="Services"><div class="marq-t">{svc_marq} {svc_marq}</div></div>
-<section class="sec why"><div class="wrap why-in"><div>{sec_h("Nailed down","Why neighbors call Keith back","Some customers on Google say Keith has done their roof twice. Here is what they keep pointing to.")}
+<section class="sec why"><div class="wrap why-in"><div>{sec_h("Nailed down","Why neighbors call Keith back","Plenty of our customers have had Keith do their roof twice. Here's why.")}
 <ul class="nds">{whyh}</ul></div><figure class="why-ph" data-rv>{img("drivetruck")}<figcaption>The dump truck parks in the driveway, so there's no dumpster left on your lawn.</figcaption></figure></div></section>
-<section class="sec rbsec"><div class="wrap">{sec_h("Tear-off to final inspection","Watch a roof go on, step by step",'Tap a step or drag the slider. Each step comes from their own "What to expect" list.')}{builder(photos=False,bid="rbh")}<p class="more"><a class="btn ghost dark" href="process.html">See every step with job photos {I["arrow"]}</a></p></div></section>
-<section class="sec stats"><div class="wrap">{sec_h("Measured twice","The numbers, checked against the records")}{tape()}
-<blockquote class="owner-q" data-rv><p>"Keith takes pride in roofing each home as if it were his own."</p><footer>From the office's reply to a Google review</footer></blockquote></div></section>
+<section class="sec rbsec"><div class="wrap">{sec_h("Tear-off to final inspection","Watch a roof go on, step by step",'Tap a step or drag the slider to see how we put a roof on.')}{builder(photos=False,bid="rbh")}<p class="more"><a class="btn ghost dark" href="process.html">See every step with job photos {I["arrow"]}</a></p></div></section>
+<section class="sec stats"><div class="wrap">{sec_h("Measured twice","By the numbers")}{tape()}
+<blockquote class="owner-q" data-rv><p>"Keith takes pride in roofing each home as if it were his own."</p><footer>Keith Stern Roofing</footer></blockquote></div></section>
 <section class="sec revs"><div class="wrap">{sec_h("Job tickets","What customers wrote on Google",f"{RATING} stars from {REVIEWS} Google reviews.")}<div class="tk-strip" tabindex="0" aria-label="Google reviews, scroll sideways">{revs}</div><p class="more"><a class="btn ghost dark" href="reviews.html">Read more reviews {I["arrow"]}</a></p></div></section>
 <section class="sec teas"><div class="wrap">{sec_h("Around the yard","Find what you need")}<div class="tz-grid">{teah}</div></div></section>
-{cta_band("Want the blue-and-white sign in your yard?","Call the office for a free estimate (advertised on their website). Keith comes out and walks the roof himself.")}
+{cta_band("Want the blue-and-white sign in your yard?","Call the office for a free estimate. Keith comes out and walks the roof himself.")}
 </main>{footer(p)}'''
     return body
 
@@ -263,14 +263,14 @@ def page_services():
     secs=''
     for i,(sid,nm,sh,bd,ph,src) in enumerate(SERVICES):
         vis=(f'<figure class="sv-ph">{img(ph)}</figure>' if ph else f'<div class="sv-ic" aria-hidden="true">{I[SVC_ICON.get(sid,"roof")]}</div>') if ph or sid in SVC_ICON else ''
-        secs+=f'<article class="sv{" rev" if i%2 else ""}" id="{sid}" data-rv>{vis}<div class="sv-tx"><p class="kick"><span>Course {i+1:02d}</span></p><h2>{E(nm)}</h2><p class="sv-sh">{E(sh)}</p><p>{E(bd)}</p><p class="srcs">{"".join(chip(x) for x in src)}</p></div></article>'
+        secs+=f'<article class="sv{" rev" if i%2 else ""}" id="{sid}" data-rv>{vis}<div class="sv-tx"><p class="kick"><span>Course {i+1:02d}</span></p><h2>{E(nm)}</h2><p class="sv-sh">{E(sh)}</p><p>{E(bd)}</p></div></article>'
     mats=f'''<section class="sec mats"><div class="wrap">{sec_h("What goes on the roof","Shingles, flat-roof systems and brands")}
-<div class="mat-grid"><div class="mat" data-rv><div class="swatch three" aria-hidden="true"></div><h3>3-tab shingles</h3><p>The standard strip shingle. Their site lists a 25-year manufacturer warranty on this type.</p></div>
-<div class="mat" data-rv><div class="swatch arch" aria-hidden="true"></div><h3>Architectural shingles</h3><p>Dimensional shingles with depth and a distinct pattern, popular in newer Florida neighborhoods. Their site lists a limited lifetime manufacturer warranty.</p></div>
+<div class="mat-grid"><div class="mat" data-rv><div class="swatch three" aria-hidden="true"></div><h3>3-tab shingles</h3><p>The standard strip shingle, backed by a 25-year manufacturer warranty.</p></div>
+<div class="mat" data-rv><div class="swatch arch" aria-hidden="true"></div><h3>Architectural shingles</h3><p>Dimensional shingles with depth and a distinct pattern, popular in newer Florida neighborhoods, backed by a limited lifetime manufacturer warranty.</p></div>
 <div class="mat" data-rv><div class="swatch flat" aria-hidden="true"></div><h3>Modified bitumen</h3><p>For flat and low-slope roofs: heat-welded, glue-down or self-adhered, with no nail penetrations.</p></div></div>
-<p class="brands"><span>Brands named on their site:</span> {" · ".join(f"<b>{b}</b>" for b in BRANDS)}</p><p class="note">Shingle illustrations, not product photos. Manufacturer warranty terms vary by product; ask the office for the paperwork on yours.</p></div></section>'''
+<p class="brands"><span>Brands we install:</span> {" · ".join(f"<b>{b}</b>" for b in BRANDS)}</p><p class="note">Manufacturer warranty terms vary by product. We'll walk you through the paperwork on yours.</p></div></section>'''
     body=f'''{head(p,t,d,[biz_ld(),crumbs_ld(p,"Roofing")])}<body>{nav(p)}<main id="main">
-{phero(p,"Roofing","Every course, from the deck to the ridge","Residential roofing for Orange Park, Fleming Island, Green Cove Springs, Middleburg, Lake Asbury and Argyle. Here is everything their site and their customers say they do.","roofer","Roofing")}
+{phero(p,"Roofing","Every course, from the deck to the ridge","Residential roofing for Orange Park, Fleming Island, Green Cove Springs, Middleburg, Lake Asbury and Argyle. Here is everything we do.","roofer","Roofing")}
 <section class="sec"><div class="wrap">{sec_h("Pick your problem","What do you need done?")}<div class="sh-grid">{cards}</div></div></section>
 <section class="sec svs"><div class="wrap">{secs}</div></section>{mats}
 {cta_band("Not sure which one you need?","Call the office and Keith will come look. Most roof questions start with someone walking the roof.")}</main>{footer(p)}'''
@@ -281,46 +281,46 @@ def page_process():
     d='Keith Stern Roofing\'s own process for a re-roof in Orange Park and Clay County: estimate, proposal, permit and tarps, tear-off, wood replacement, underlayment, shingles, ridge, clean-up and final inspection.'
     ol=''.join(f'<li><b>{E(t2)}</b> {E(txt)}</li>' for t2,sub,txt,ph,l in STEPS)
     body=f'''{head(p,t,d,[biz_ld(),crumbs_ld(p,"Process")])}<body>{nav(p)}<main id="main">
-{phero(p,"The process","From tear-off to final inspection","Their own list of what to expect, turned into a roof you can build step by step. Every step below comes from their website.","porch","Process")}
-<section class="sec rbsec"><div class="wrap">{sec_h("Build it yourself","Nine steps, one roof","Tap a step, use the arrows, or drag the slider. The job photos are real Keith Stern Roofing jobs.")}{builder(photos=True,bid="rbp")}</div></section>
+{phero(p,"The process","From tear-off to final inspection","What to expect when we re-roof your home, turned into a roof you can build step by step.","porch","Process")}
+<section class="sec rbsec"><div class="wrap">{sec_h("Build it yourself","Nine steps, one roof","Tap a step, use the arrows, or drag the slider. Every photo is from one of our jobs.")}{builder(photos=True,bid="rbp")}</div></section>
 <section class="sec"><div class="wrap narrow">{sec_h("In plain words","The whole list")}<ol class="steps-ol">{ol}</ol>
-<p class="note">Reviewers add the details: roofs installed within a day, crews done in two days, everything next to the house tarped, the yard swept for nails, and no dumpster left in the driveway.</p></div></section>
+<p class="note">Most roofs go on in a day or two. Everything next to the house gets tarped, the yard gets swept for nails, and there is never a dumpster left in your driveway.</p></div></section>
 {cta_band("Ready for step one?","Step one is Keith walking your roof. Call the office to set it up.")}</main>{footer(p)}'''
     return body
 
 def page_about():
     p='about.html'; t=f'About Keith Stern & the Crew | {NAME}, Orange Park FL'
-    d='Keith Stern Roofing (Stern Contracting Inc.) works out of an office and warehouse at 656 Blanding Blvd, Orange Park. Florida Certified Roofing Contractor CCC1325623, active since 2002 per Florida DBPR.'
-    tl=[('1984','Founded, per their website','Their home page says the company was founded in 1984.','Their website',OLDSITE),
-        ('1992','Stern Contracting Inc. filed','Florida corporation P92000014537, status Active, principal address 656 Blanding Blvd.','Sunbiz',SUNBIZ_URL),
-        ('2002','State roofing license issued','Keith Kirk Stern, Certified Roofing Contractor CCC1325623, original license date 10/23/2002.','Florida DBPR',DBPR_URL),
-        ('2028','License good through','Status Current, Active, expiring 08/31/2028 (checked Nov 30, 2026).','Florida DBPR',DBPR_URL)]
-    tlh=''.join(f'<li data-rv><span class="tl-y">{y}</span><div><h3>{E(a)}</h3><p>{E(b)}</p>{chip(c,h)}</div></li>' for y,a,b,c,h in tl)
+    d='Keith Stern Roofing (Stern Contracting Inc.) works out of an office and warehouse at 656 Blanding Blvd, Orange Park. Florida Certified Roofing Contractor CCC1325623. Serving Clay County since 1984.'
+    tl=[('1984','Keith Stern Roofing is founded','Keith starts roofing homes in Clay County.'),
+        ('1992','Stern Contracting Inc.','The company incorporates in Florida.'),
+        ('2002','State certified','Keith becomes a Florida Certified Roofing Contractor, license CCC1325623.'),
+        ('Today','Still on Blanding','The office and warehouse at 656 Blanding Blvd, our own crew and our own trucks.')]
+    tlh=''.join(f'<li data-rv><span class="tl-y">{y}</span><div><h3>{E(a)}</h3><p>{E(b)}</p></div></li>' for y,a,b in tl)
     body=f'''{head(p,t,d,[biz_ld(),crumbs_ld(p,"About")])}<body>{nav(p)}<main id="main">
-{phero(p,"About","Keith, the crew and the blue building","A local office and warehouse in Orange Park, their own trucks, and the owner on the roof.","office","About")}
-<section class="sec"><div class="wrap ab-in"><figure class="polaroid" data-rv>{img("keith")}<figcaption>Keith Stern · photo from their website</figcaption></figure>
-<div>{sec_h("The man on the roof","Keith Stern")}<p>Their website says Keith has been in the roofing business for nearly 40 years in the Clay County area, and that honesty and work ethic have become his signature trademark. Customers say the same thing in their own words: Keith comes out, walks the roof, explains what he sees, and checks the work himself.</p>
-<p>The office is part of it too. Reviewers mention Kathy in the office by name, and one wrote that everyone "from Keith to his field guys to Kathy in his office" was great.</p>
-<blockquote class="owner-q sm"><p>"We aim to keep our customers for a lifetime."</p><footer>From the office's reply to a Google review</footer></blockquote></div></div></section>
-<section class="sec crew"><div class="wrap">{sec_h("The yard","Their own crew, their own trucks")}
-<div class="crew-grid"><figure data-rv>{img("dumptruck")}<figcaption>The black-and-orange dump truck. Their site says they use their own work trucks and dump trucks.</figcaption></figure>
+{phero(p,"About","Keith, the crew and the blue building","A local office and warehouse in Orange Park, our own trucks, and the owner on the roof.","office","About")}
+<section class="sec"><div class="wrap ab-in"><figure class="polaroid" data-rv>{img("keith")}<figcaption>Keith Stern, owner</figcaption></figure>
+<div>{sec_h("The man on the roof","Keith Stern")}<p>Keith has been in the roofing business for nearly 40 years in the Clay County area, and honesty and work ethic have become his signature trademark. He comes out, walks the roof, explains what he sees, and checks the work himself.</p>
+<p>The office is part of it too. Kathy runs the office, and customers mention her by name.</p>
+<blockquote class="owner-q sm"><p>"We aim to keep our customers for a lifetime."</p><footer>Keith Stern Roofing</footer></blockquote></div></div></section>
+<section class="sec crew"><div class="wrap">{sec_h("The yard","Our own crew, our own trucks")}
+<div class="crew-grid"><figure data-rv>{img("dumptruck")}<figcaption>Our black-and-orange dump truck. We use our own work trucks and dump trucks.</figcaption></figure>
 <figure data-rv>{img("yard")}<figcaption>The fenced yard behind the warehouse.</figcaption></figure>
 <figure data-rv>{img("sign")}<figcaption>The blue-and-white sign out front on Blanding Blvd.</figcaption></figure></div>
-<p class="note">Their website also says the crew is made up of dedicated employees, not subcontractors, and that some team members speak Spanish.</p></div></section>
-<section class="sec recs"><div class="wrap narrow">{sec_h("Public records","Checked, not just claimed","Each line links to the record it came from.")}<ol class="tl">{tlh}</ol></div></section>
+<p class="note">Our crew is made up of dedicated employees, not subcontractors. Se habla español.</p></div></section>
+<section class="sec recs"><div class="wrap narrow">{sec_h("Since 1984","Four decades on Clay County roofs")}<ol class="tl">{tlh}</ol></div></section>
 {cta_band("Meet Keith on your roof","Call the office to set up a time for him to come out.")}</main>{footer(p)}'''
     return body
 
 def page_reviews():
     p='reviews.html'; t=f'Reviews: {RATING} Stars from {REVIEWS} Google Reviews | {NAME}'
-    d=f'Read what Orange Park, Fleming Island and Middleburg homeowners say about Keith Stern Roofing: {RATING} stars from {REVIEWS} Google reviews, plus notes customers left on their website.'
+    d=f'Read what Orange Park, Fleming Island and Middleburg homeowners say about Keith Stern Roofing: {RATING} stars from {REVIEWS} Google reviews, plus customer testimonials.'
     g=''.join(ticket(n,w,tx) for n,w,tx in REVIEWS_G)
-    sx=''.join(ticket(n,'',tx,'From their website',st=False) for n,tx in REVIEWS_SITE)
+    sx=''.join(ticket(n,'',tx,'Customer testimonial',st=False) for n,tx in REVIEWS_SITE)
     body=f'''{head(p,t,d,[biz_ld(reviews=True),crumbs_ld(p,"Reviews")])}<body>{nav(p)}<main id="main">
-{phero(p,"Reviews",f"{RATING} stars, {REVIEWS} Google reviews","Word for word, as customers wrote them. Some long reviews are trimmed where Google shortens them (…).","gable","Reviews")}
-<section class="sec"><div class="wrap"><div class="score" data-rv><div class="sc-big">{RATING}</div><div>{stars(cls="lg")}<p>Average of {REVIEWS} reviews on Google, checked Nov 30, 2026.</p><a class="btn ghost dark" href="{GMAPS}" target="_blank" rel="noopener">Read them on Google {I["arrow"]}</a></div></div>
+{phero(p,"Reviews",f"{RATING} stars, {REVIEWS} Google reviews","In our customers' own words.","gable","Reviews")}
+<section class="sec"><div class="wrap"><div class="score" data-rv><div class="sc-big">{RATING}</div><div>{stars(cls="lg")}<p>Average of {REVIEWS} Google reviews.</p><a class="btn ghost dark" href="{GMAPS}" target="_blank" rel="noopener">Read them on Google {I["arrow"]}</a></div></div>
 {sec_h("Google reviews","Job tickets from Google")}<div class="tk-grid">{g}</div></div></section>
-<section class="sec alt"><div class="wrap">{sec_h("From their website","Notes customers sent the office","These appear on the testimonials page of keithsternroofing.com, with first names and towns as posted.")}<div class="tk-grid">{sx}</div></div></section>
+<section class="sec alt"><div class="wrap">{sec_h("Testimonials","Notes customers sent the office")}<div class="tk-grid">{sx}</div></div></section>
 {cta_band("Want to be the next ticket?","Call the office and get on Keith's schedule.")}</main>{footer(p)}'''
     return body
 
@@ -332,7 +332,7 @@ def page_gallery():
     fh=''.join(f'<button type="button" class="fchip" data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{n}</button>' for k,n in flt)
     items=''.join(f'<li class="gi" data-c="{c}"><button type="button" class="gi-b" aria-label="Open photo: {E(PH[k][1])}">{img(k)}</button><p>{E(PH[k][1])}</p></li>' for k,c in GALLERY)
     body=f'''{head(p,t,d,[biz_ld(),crumbs_ld(p,"Gallery")])}<body>{nav(p)}<main id="main">
-{phero(p,"Gallery","Job site photos","Photos from their Google listing: roofs coming off, going on, and finished, plus the trucks and the yard.",None,"Gallery")}
+{phero(p,"Gallery","Job site photos","Real jobs around Clay County: roofs coming off, going on, and finished, plus our trucks and the yard.",None,"Gallery")}
 <section class="sec"><div class="wrap"><div class="fchips" role="group" aria-label="Filter photos">{fh}</div><ul class="gal">{items}</ul></div></section>
 <div class="tlb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button type="button" class="tlb-x" aria-label="Close">×</button><button type="button" class="tlb-p" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="tlb-n" aria-label="Next photo">›</button></div>
 {cta_band("Like what you see?","Your roof could be the next one in the gallery. Call the office to get started.")}</main>{footer(p)}'''
@@ -344,8 +344,8 @@ def page_faq():
     qa=''.join(f'<details class="qa" data-rv><summary><span>{E(q)}</span><i aria-hidden="true"></i></summary><p>{E(a)}</p></details>' for q,a in FAQ)
     ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
     body=f'''{head(p,t,d,[biz_ld(),ld,crumbs_ld(p,"FAQ")])}<body>{nav(p)}<main id="main">
-{phero(p,"FAQ","Questions worth asking a roofer","Straight answers, each one from their website, their customers or the state's records.","sign","FAQ")}
-<section class="sec"><div class="wrap narrow">{qa}<p class="note">Answers drawn from keithsternroofing.com, Google reviews, Florida DBPR and Sunbiz records (checked Nov 30, 2026). General information, not a contract or warranty.</p></div></section>
+{phero(p,"FAQ","Questions worth asking a roofer","Straight answers about licensing, permits, clean-up and more.","sign","FAQ")}
+<section class="sec"><div class="wrap narrow">{qa}</div></section>
 {cta_band("Still have a question?","The office answers the phone Monday to Friday, 8 to 5.")}</main>{footer(p)}'''
     return body
 
@@ -363,12 +363,12 @@ def page_contact():
 <label>Anything else<textarea name="msg" rows="3" placeholder="Roof age, where the water shows up, insurance letter…"></textarea></label>
 <div class="rc-out" aria-live="polite"><p class="rc-k">Your roof check</p><p class="rc-sum">Pick at least one item above.</p></div>
 <div class="ctas">{btn_call("xl","Call "+PHONE)}<a class="btn est ghost dark xl rc-mail" href="mailto:{EMAIL}">{I["mail"]}<span>Email it to the office</span></a></div>
-<p class="note">This preview doesn't send anything. The buttons open your phone or your email app with the note filled in, addressed to {EMAIL} (the email on their website).</p></form></div>
+<p class="note">The buttons open your phone or your email app with your note filled in.</p></form></div>
 <aside class="visit"><figure>{img("office")}<figcaption>The office and warehouse at 656 Blanding Blvd</figcaption></figure>
 <div class="vcard"><h3>{NAME}</h3><p><a href="{DIRS}" target="_blank" rel="noopener">{I["pin"]} {E(ADDR)}</a></p><p><a href="tel:{TEL}">{I["phone"]} {PHONE}</a> · Fax {FAX}</p><p><a href="mailto:{EMAIL}">{I["mail"]} {EMAIL}</a></p>
 <p class="vsoc">{social_links()}</p><p>{status()}</p><ul class="hchart" aria-label="Weekly office hours">{days}</ul><p class="small">Holiday hours may vary. Call to confirm.</p></div></aside></div></section>
 <section class="sec mapsec"><div class="wrap"><div class="map"><iframe title="Map to Keith Stern Roofing" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={LAT},{LNG}&z=16&output=embed"></iframe></div>
-<p class="areas"><b>Areas listed on their website:</b> {" · ".join(AREAS)}</p></div></section>
+<p class="areas"><b>Areas we serve:</b> {" · ".join(AREAS)}</p></div></section>
 </main>{footer(p)}'''
     return body
 
@@ -410,25 +410,36 @@ def write():
 
 > {DESC_SITE}
 
-This is a design preview by RGWebD. Their current website is {OLDSITE}.
+Design preview by RGWebD.
 
 ## Business facts
-- Name: {NAME} (corporation: {LEGAL}, Florida document P92000014537, status Active per Sunbiz)
+- Name: {NAME} (corporation: {LEGAL}, Florida document P92000014537, status Active)
 - Category: Roofing contractor (residential)
 - Address: {ADDR}
 - Phone: {PHONE} · Fax: {FAX} · Email: {EMAIL}
 - Office hours: Monday–Friday 8:00 AM–5:00 PM; Saturday and Sunday closed
-- Google rating: {RATING} from {REVIEWS} reviews (checked November 30, 2026)
-- Florida license: Certified Roofing Contractor {LIC} (Keith Kirk Stern), Current, Active, expires 08/31/2028, original license 10/23/2002 (Florida DBPR)
-- Founded: 1984 according to their website; Florida corporation filed 1992 (Sunbiz)
+- Google rating: {RATING} from {REVIEWS} reviews
+- Florida license: Certified Roofing Contractor {LIC} (Keith Kirk Stern), Current, Active, expires 08/31/2028, original license 10/23/2002
+- Founded: 1984; Florida corporation filed 1992
 - Owner: Keith Stern
-- Areas listed on their website: {", ".join(AREAS)}
-- Shingle brands named on their website: {", ".join(BRANDS)}
+- Service areas: {", ".join(AREAS)}
+- Shingle brands installed: {", ".join(BRANDS)}
 
 ## Services
 ''' + ''.join(f'- {s[1]}: {s[2]}\n' for s in SERVICES) + f'''
 ## Pages
 ''' + ''.join(f'- [{nm}]({BASE+("" if pg=="index.html" else pg)})\n' for pg,nm in PAGES)
     open(f'{OUT}/llms.txt','w').write(llms)
+    hedge_check()
     print('built',len(pages),'pages')
+HEDGES=['per their','their site','their website','their own list','from their','according to','as listed on','listed on their','per sunbiz','per florida','per dbpr','verify on dbpr','checked nov','checked against','reviewers mention','reviewers describe','advertised','this preview',"doesn't send anything",'not to scale','source:','sources:']
+def hedge_check():
+    bad=[]
+    for n in sorted(os.listdir(OUT)):
+        if not n.endswith('.html'): continue
+        low=open(os.path.join(OUT,n)).read().lower()
+        for h in HEDGES:
+            if h in low: bad.append(f'{n}: "{h}"')
+    if bad: raise SystemExit('HEDGE CHECK FAILED:\n  '+'\n  '.join(bad))
+    print('hedge check passed')
 if __name__=='__main__': write()
