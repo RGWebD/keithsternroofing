@@ -294,7 +294,7 @@ def page_about():
     tl=[('1984','Keith Stern Roofing is founded','Keith starts roofing homes in Clay County.'),
         ('1992','Stern Contracting Inc.','The company incorporates in Florida.'),
         ('2002','State certified','Keith becomes a Florida Certified Roofing Contractor, license CCC1325623.'),
-        ('Today','Still on Blanding','The office and warehouse at 656 Blanding Blvd, our own crew and our own trucks.')]
+        ('Today','The blue building','The office and warehouse at 656 Blanding Blvd, our own crew and our own trucks.')]
     tlh=''.join(f'<li data-rv><span class="tl-y">{y}</span><div><h3>{E(a)}</h3><p>{E(b)}</p></div></li>' for y,a,b in tl)
     body=f'''{head(p,t,d,[biz_ld(),crumbs_ld(p,"About")])}<body>{nav(p)}<main id="main">
 {phero(p,"About","Keith, the crew and the blue building","A local office and warehouse in Orange Park, our own trucks, and the owner on the roof.","office","About")}
